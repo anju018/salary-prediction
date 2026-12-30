@@ -1,146 +1,126 @@
-<!DOCTYPE html> 
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Salary Prediction</title>
 
-<html> 
-
-<head> 
-
-    <title>Salary Prediction</title> 
-
-    <style> 
-
-        body { 
-            font-family: Arial, sans-serif; 
-            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
             margin: 0;
             padding: 0;
-        } 
+        }
 
-        .container { 
-            width: 400px; 
-            margin: 100px auto; 
-            padding: 30px; 
-            background: white; 
-            border-radius: 15px; 
-            text-align: center; 
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        .container {
+            width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
             transition: transform 0.3s ease;
-        } 
+        }
 
         .container:hover {
             transform: translateY(-5px);
         }
 
         h1 {
-            color: #1e3a8a;
+            color: #0f766e;
             margin-bottom: 15px;
         }
 
         p {
-            color: #555;
+            color: #475569;
             font-size: 16px;
         }
 
-        input { 
-            width: 90%; 
-            padding: 12px; 
-            margin: 15px; 
-            border: 1px solid #cbd5e1;
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px;
+            border: 1px solid #94a3b8;
             border-radius: 8px;
             box-sizing: border-box;
             font-size: 15px;
             outline: none;
             transition: border 0.3s ease;
-        } 
-
-        input:focus {
-            border: 1px solid #2563eb;
-            box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
         }
 
-        button { 
-            padding: 12px 25px; 
-            background: linear-gradient(135deg, #2563eb, #1d4ed8);
-            color: white; 
-            border: none; 
+        input:focus {
+            border: 1px solid #0d9488;
+            box-shadow: 0 0 5px rgba(13, 148, 136, 0.3);
+        }
+
+        button {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #0d9488, #0f766e);
+            color: white;
+            border: none;
             border-radius: 8px;
-            cursor: pointer; 
+            cursor: pointer;
             font-size: 16px;
             font-weight: bold;
             transition: background 0.3s ease, transform 0.2s ease;
-        } 
+        }
 
         button:hover {
-            background: linear-gradient(135deg, #1d4ed8, #1e40af);
+            background: linear-gradient(135deg, #0f766e, #115e59);
             transform: scale(1.05);
         }
 
-        .result { 
-            color: #15803d; 
-            font-size: 20px; 
+        .result {
+            color: #166534;
+            font-size: 20px;
             font-weight: bold;
             margin-top: 20px;
             padding: 12px;
             background: #dcfce7;
             border-radius: 8px;
-        } 
+        }
 
-        .error { 
-            color: #dc2626; 
+        .error {
+            color: #b91c1c;
             margin-top: 20px;
             padding: 10px;
             background: #fee2e2;
             border-radius: 8px;
-        } 
+        }
+    </style>
+</head>
 
-    </style> 
+<body>
 
-</head> 
+    <div class="container">
 
-<body> 
+        <h1>Salary Prediction</h1>
 
-    <div class="container"> 
+        <p>Please enter Your Experience</p>
 
-        <h1>Salary Prediction</h1> 
+        <form method="POST">
+            <input type="number" name="experience"
+                   placeholder="Years of Experience"
+                   step="0.1" min="0" max="50" required>
 
-        <p>Please enter Your Experience</p> 
+            <br>
 
-  
+            <button type="submit">Predict Salary</button>
+        </form>
 
-        <form method="POST"> 
-            <input type="number" name="experience" 
+        {% if prediction is not none %}
+            <div class="result">
+                Predicted Salary: &#8377;{{ "{:,.2f}".format(prediction) }}
+            </div>
+        {% endif %}
 
-                   placeholder="Years of Experience" 
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
 
-                   step="0.1" min="0" max="50" required> 
+    </div>
 
-            <br> 
-
-            <button type="submit">Predict Salary</button> 
-
-        </form> 
-
-  
-
-        {% if prediction is not none %} 
-
-            <div class="result"> 
-
-                Predicted Salary: &#8377;{{ "{:,.2f}".format(prediction) }} 
-
-            </div> 
-
-        {% endif %} 
-
-  
-
-        {% if error %} 
-
-            <div class="error">{{ error }}</div> 
-
-        {% endif %} 
-
-    </div> 
-
-</body> 
-
+</body>
 </html>
+```
